@@ -53,6 +53,17 @@ It is also useful, but not required, to build ScrollView.jar:
 `make ScrollView.jar`
 
 `export SCROLLVIEW_PATH=$PWD/java`
+## Overview of the Training Process
+
+
+1. Prepare the training text.
+1. Render text to image + box file. (Or create hand-made box files for existing image data.)
+1. Make unicharset file. (Can be partially specified, ie created manually).
+1. Make a starter traineddata from the unicharset and optional dictionary data.
+1. Run tesseract to process image + box file to make training data set.
+1. Run training on training data set.
+1. Combine data files.
+
 
 ### Data files required
 
@@ -72,19 +83,6 @@ To train for another language, you have to create some data files in the `tessda
   * `tessdata/eng.traineddata`
 
 
-## Overview of the Training Process
-
-
-1. Prepare the training text.
-1. Render text to image + box file. (Or create hand-made box files for existing image data.)
-1. Make unicharset file. (Can be partially specified, ie created manually).
-1. Make a starter traineddata from the unicharset and optional dictionary data.
-1. Run tesseract to process image + box file to make training data set.
-1. Run training on training data set.
-1. Combine data files.
-
-## Prepare the training text
-
 
 
 
@@ -95,9 +93,21 @@ Text input files (lang.config, lang.unicharambigs, font\_properties, box files, 
   * Unix [end-of-line marker](http://en.wikipedia.org/wiki/Newline) ('\n')
   * The last character must be an end of line marker ('\n'). Some text editors will show this as an empty line at the end of file. If you omit this you will get an error message containing `last_char == '\n':Error:Assert failed...`.
 
-## How little can you get away with?
 
-You **must** create `unicharset`, `inttemp`, `normproto`, `pffmtable` using the procedure described below. If you are only trying to recognize a limited range of fonts (like a single font for instance), then a single training page might be enough. The other files do not need to be provided, but will most likely improve accuracy, depending on your application.
+
+
+As with base Tesseract, the completed LSTM model and everything else it needs is collected in the traineddata file. A starter traineddata file is given during training, and has to be setup in advance. It can contain:
+
+* Config file providing control parameters.
+* **Unicharset** defining the character set.
+* **Unicharcompress**, aka the recoder, which maps the unicharset further to the codes actually used by the neural network recognizer.
+* Punctuation pattern dawg, with patterns of punctuation allowed around words.
+* Word dawg. The system word-list language model.
+* Number dawg, with patterns of numbers that are allowed.
+
+Bold elements must be provided. Others are optional, but if any of the dawgs are provided, the punctuation dawg must also be provided. A new tool: `combine_lang_model` is provided to make a `starter traineddata` from a `unicharset` and optional wordlists.
+
+During training, the trainer writes checkpoint files, which is a standard behavior for neural network trainers. This allows training to be stopped and continued again later if desired. Any checkpoint can be converted to a full traineddata for recognition by using the --stop_training command-line flag.
 
 
 ## Prepare a text file
@@ -123,3 +133,13 @@ This gives the text-line finding code a much better chance of getting sensible b
 Prepare a UTF-8 text file (`training_text.txt`) containing your training text according to the above specification.
 
 Obtain truetype/opentype font files for the fonts that you wish to recognize.
+
+
+## Creating Training Data
+
+If you use tesstrain.sh then required synthetic training data (box/tiff pairs and lstmf files) is created from the training text and given list of fonts.
+
+
+### Using tesstrain.sh
+
+The setup for running tesstrain.sh is the same as for base Tesseract. Use --linedata_only option for LSTM training. Note that it is beneficial to have more training text and make more pages though, as neural nets don’t generalize as well and need to train on something similar to what they will be running on. If the target domain is severely limited, then all the dire warnings about needing a lot of training data may not apply, but the network specification may need to be changed.
