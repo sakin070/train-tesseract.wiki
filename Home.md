@@ -66,3 +66,21 @@ It is also useful, but not required, to build ScrollView.jar:
 1. Run training on training data set.
 1. Combine data files.
 
+## Prepare the training text
+
+### Data files required
+
+To train for another language, you have to create some data files in the `tessdata` subdirectory, and then crunch these together into a single file, using `combine_tessdata`. The naming convention is `languagecode.file_name` Language codes for released files follow the ISO 639-3 standard, but any string can be used. The files used for English (3.0x) are:
+  * `tessdata/eng.config`
+  * `tessdata/eng.unicharset`
+  * `tessdata/eng.unicharambigs`
+  * `tessdata/eng.inttemp`
+  * `tessdata/eng.pffmtable`
+  * `tessdata/eng.normproto`
+  * `tessdata/eng.punc-dawg`
+  * `tessdata/eng.word-dawg`
+  * `tessdata/eng.number-dawg`
+  * `tessdata/eng.freq-dawg`
+
+... and the final crunched file is:
+  * `tessdata/eng.traineddata`
