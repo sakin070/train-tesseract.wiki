@@ -143,3 +143,47 @@ If you use tesstrain.sh then required synthetic training data (box/tiff pairs an
 ### Using tesstrain.sh
 
 The setup for running tesstrain.sh is the same as for base Tesseract. Use --linedata_only option for LSTM training. Note that it is beneficial to have more training text and make more pages though, as neural nets don’t generalize as well and need to train on something similar to what they will be running on. If the target domain is severely limited, then all the dire warnings about needing a lot of training data may not apply, but the network specification may need to be changed.
+
+Training data is created using tesstrain.sh as follows:
+
+`src/training/tesstrain.sh --fonts_dir /usr/share/fonts --lang eng --linedata_only \`
+  `--noextract_font_properties --langdata_dir ../langdata \`
+  `--tessdata_dir ./tessdata --output_dir ~/tesstutorial/engtrain`
+
+And the following is printed out after a successful run:
+
+`Created starter traineddata for LSTM training of language 'eng'`
+
+`Run 'lstmtraining' command to continue LSTM training for language 'eng'`
+
+
+The following example shows the command line for training from scratch. Try it with the default training data created with the command-lines above.
+
+`* mkdir -p ~/tesstutorial/engoutput`
+`* training/lstmtraining --debug_interval 100 \`
+`*   --traineddata ~/tesstutorial/engtrain/eng/eng.traineddata \`
+`*   --net_spec '[1,36,0,1 Ct3,3,16 Mp3,3 Lfys48 Lfx96 Lrx96 Lfx256 O1c111]' \`
+`*   --model_output ~/tesstutorial/engoutput/base --learning_rate 20e-4 \`
+`*   --train_listfile ~/tesstutorial/engtrain/eng.training_files.txt \`
+`*   --eval_listfile ~/tesstutorial/engeval/eng.training_files.txt \`
+`*   --max_iterations 5000 &>~/tesstutorial/engoutput/basetrain.log`
+
+
+To evaluate a model
+
+`* training/lstmeval --model ~/tesstutorial/engoutput/base_checkpoint \`
+`*   --traineddata ~/tesstutorial/engtrain/eng/eng.traineddata \`
+`*   --eval_listfile ~/tesstutorial/engeval/eng.training_files.txt`
+
+
+### Combining the Output Files
+
+training/lstmtraining --stop_training \
+  --continue_from ~/tesstutorial/eng_from_chi/base_checkpoint \
+  --traineddata ~/tesstutorial/engtrain/eng/eng.traineddata \
+  --model_output ~/tesstutorial/eng_from_chi/eng.traineddata
+
+### Using your newly trained model
+
+If your model is not in the tessdata directory, move the model into the directory.
+Use your model by specifying the  <modelName> form the <modelName>.traineddata as the language when parsing
