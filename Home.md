@@ -43,12 +43,15 @@ If you have the required dependencies to train your output should look like:
 After configuring, you can attempt to build the training tools:
 
 `make`
+
 `make training`
+
 `sudo make training-install`
 
 It is also useful, but not required, to build ScrollView.jar:
 
 `make ScrollView.jar`
+
 `export SCROLLVIEW_PATH=$PWD/java`
 
 
