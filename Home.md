@@ -98,3 +98,28 @@ Text input files (lang.config, lang.unicharambigs, font\_properties, box files, 
 ## How little can you get away with?
 
 You **must** create `unicharset`, `inttemp`, `normproto`, `pffmtable` using the procedure described below. If you are only trying to recognize a limited range of fonts (like a single font for instance), then a single training page might be enough. The other files do not need to be provided, but will most likely improve accuracy, depending on your application.
+
+
+## Prepare a text file
+
+The first step is to determine the full character set to be used and prepare a text or word processor file containing a set of examples. The most important points to bear in mind when creating a training file are:
+
+Make sure there are a minimum number of samples of each character. 10 is good, but 5 is OK for rare characters.
+
+There should be more samples of the more frequent characters - at least 20.
+
+Don't make the mistake of grouping all the non-letters together. Make the text more realistic.  
+For example:
+```
+The quick brown fox jumps over the lazy dog. 0123456789 !@#$%^&(),.{}&lt;&gt;/?
+```
+is terrible! Much better is:
+```
+The (quick) brown {fox} jumps! over the $3,456.78 &lt;lazy&gt; #90 dog & duck/goose, as 12.5% of E-mail from aspammer@website.com is spam?
+```
+This gives the text-line finding code a much better chance of getting sensible baseline metrics for the special characters.
+
+
+Prepare a UTF-8 text file (`training_text.txt`) containing your training text according to the above specification.
+
+Obtain truetype/opentype font files for the fonts that you wish to recognize.
