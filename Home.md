@@ -54,6 +54,23 @@ It is also useful, but not required, to build ScrollView.jar:
 
 `export SCROLLVIEW_PATH=$PWD/java`
 
+### Data files required
+
+To train for another language, you have to create some data files in the `tessdata` subdirectory, and then crunch these together into a single file, using `combine_tessdata`. The naming convention is `languagecode.file_name` Language codes for released files follow the ISO 639-3 standard, but any string can be used. The files used for English are:
+  * `tessdata/eng.config`
+  * `tessdata/eng.unicharset`
+  * `tessdata/eng.unicharambigs`
+  * `tessdata/eng.inttemp`
+  * `tessdata/eng.pffmtable`
+  * `tessdata/eng.normproto`
+  * `tessdata/eng.punc-dawg`
+  * `tessdata/eng.word-dawg`
+  * `tessdata/eng.number-dawg`
+  * `tessdata/eng.freq-dawg`
+
+... and the final crunched file is:
+  * `tessdata/eng.traineddata`
+
 
 ## Overview of the Training Process
 
@@ -68,19 +85,16 @@ It is also useful, but not required, to build ScrollView.jar:
 
 ## Prepare the training text
 
-### Data files required
 
-To train for another language, you have to create some data files in the `tessdata` subdirectory, and then crunch these together into a single file, using `combine_tessdata`. The naming convention is `languagecode.file_name` Language codes for released files follow the ISO 639-3 standard, but any string can be used. The files used for English (3.0x) are:
-  * `tessdata/eng.config`
-  * `tessdata/eng.unicharset`
-  * `tessdata/eng.unicharambigs`
-  * `tessdata/eng.inttemp`
-  * `tessdata/eng.pffmtable`
-  * `tessdata/eng.normproto`
-  * `tessdata/eng.punc-dawg`
-  * `tessdata/eng.word-dawg`
-  * `tessdata/eng.number-dawg`
-  * `tessdata/eng.freq-dawg`
 
-... and the final crunched file is:
-  * `tessdata/eng.traineddata`
+
+## Requirements for text input files
+
+Text input files (lang.config, lang.unicharambigs, font\_properties, box files, wordlists for dictionaries...) need to meet these criteria:
+  * ASCII or UTF-8 encoding without [BOM](http://en.wikipedia.org/wiki/Byte_order_mark)
+  * Unix [end-of-line marker](http://en.wikipedia.org/wiki/Newline) ('\n')
+  * The last character must be an end of line marker ('\n'). Some text editors will show this as an empty line at the end of file. If you omit this you will get an error message containing `last_char == '\n':Error:Assert failed...`.
+
+## How little can you get away with?
+
+You **must** create `unicharset`, `inttemp`, `normproto`, `pffmtable` using the procedure described below. If you are only trying to recognize a limited range of fonts (like a single font for instance), then a single training page might be enough. The other files do not need to be provided, but will most likely improve accuracy, depending on your application.
