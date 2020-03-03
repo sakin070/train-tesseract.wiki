@@ -4,7 +4,43 @@ Tesseract 4.00 includes a new neural network-based recognition engine that deliv
 
 Neural networks require significantly more training data and train a lot slower than base Tesseract. For Latin-based languages, the existing model data provided has been trained on about 400000 text lines spanning about 4500 fonts. For other scripts, not so many fonts are available, but they have still been trained on a similar number of text lines. Instead of taking a few minutes to a couple of hours to train, Tesseract 4.00 takes a few days to a couple of weeks. Even with all these new training data, you might find it inadequate for your particular problem, and therefore you are here wanting to retrain it.
 
-Setup required for training 
+## Setup required for training 
+
+Additional Libraries Required
+`sudo apt-get install libicu-dev libpango1.0-dev libcairo2-dev`
+
+Once the above additional libraries have been installed, run the following from the Tesseract source directory:
+
+`./configure`
+
+if you plan to run in docker (or do not require graphics):
+
+./configure --disable-graphics
+
+If you have the required dependencies to train your output should look like:
+
+`checking for pkg-config... [some valid path]`
+`checking for lept >= 1.74... yes`
+`checking for libarchive... yes`
+`checking for icu-uc >= 52.1... yes`
+`checking for icu-i18n >= 52.1... yes`
+`checking for pango >= 1.22.0... yes`
+`checking for cairo... yes`
+`[...]`
+`Training tools can be built and installed with:`
+
+**If configure does not say the training tools can be built, you still need to add libraries or ensure that pkg-config can find them.**
+
+After configuring, you can attempt to build the training tools:
+
+`make`
+`make training`
+`sudo make training-install`
+
+It is also useful, but not required, to build ScrollView.jar:
+
+`make ScrollView.jar`
+`export SCROLLVIEW_PATH=$PWD/java`
 
 
 ## Overview of the Training Process
