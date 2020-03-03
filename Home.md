@@ -7,6 +7,7 @@ Neural networks require significantly more training data and train a lot slower 
 ## Setup required for training 
 
 Additional Libraries Required
+
 `sudo apt-get install libicu-dev libpango1.0-dev libcairo2-dev`
 
 Once the above additional libraries have been installed, run the following from the Tesseract source directory:
@@ -20,13 +21,21 @@ if you plan to run in docker (or do not require graphics):
 If you have the required dependencies to train your output should look like:
 
 `checking for pkg-config... [some valid path]`
+
 `checking for lept >= 1.74... yes`
+
 `checking for libarchive... yes`
+
 `checking for icu-uc >= 52.1... yes`
+
 `checking for icu-i18n >= 52.1... yes`
+
 `checking for pango >= 1.22.0... yes`
+
 `checking for cairo... yes`
+
 `[...]`
+
 `Training tools can be built and installed with:`
 
 **If configure does not say the training tools can be built, you still need to add libraries or ensure that pkg-config can find them.**
