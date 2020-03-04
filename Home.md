@@ -33,3 +33,8 @@ Transcriptions must be single-line plain text and have the same name as the line
 
 ## Train
  make training MODEL_NAME=name-of-the-resulting-model
+
+### Using your newly trained model
+
+If your model is not in the tessdata directory, move the model into the directory.
+Use your model by specifying the  <modelName> form the <modelName>.traineddata as the language when parsing
