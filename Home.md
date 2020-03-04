@@ -134,6 +134,25 @@ Prepare a UTF-8 text file (`training_text.txt`) containing your training text ac
 
 Obtain truetype/opentype font files for the fonts that you wish to recognize.
 
+```
+training/text2image --text=training_text.txt --outputbase=[lang].[fontname].exp0 --font='Font Name' --fonts_dir=/path/to/your/fonts
+```
+
+Note that the argument to --font may contain spaces, and thus must be quoted. Eg:
+
+```
+training/text2image --text=training_text.txt --outputbase=eng.TimesNewRomanBold.exp0 --font='Times New Roman Bold' --fonts_dir=/usr/share/fonts
+```
+To list all fonts in your system which can render the training text, run:  
+```
+training/text2image --text=training_text.txt --outputbase=eng --fonts_dir=/usr/share/fonts  --find_fonts --min_coverage=1.0 --render_per_font=false
+```
+In this example, the `training_text.txt` file contains text written in English. A 'eng.fontlist.txt' file will be created.
+
+There are a lot of other command-line arguments available to `text2image`. Run `text2image --help` to get more information.
+
+If you used `text2image`, you can move to [Run Tesseract for Training](#run-tesseract-for-training) step.
+
 
 ## Creating Training Data
 
