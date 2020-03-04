@@ -3,12 +3,14 @@
 Training workflow for Tesseract 4 as a Makefile for dependency tracking and building the required software from source.
 
 Install
-* `leptonica, tesseract`
+
+`leptonica, tesseract`
+
 You will need a recent version (>= 4.0.0beta1) of tesseract built with the training tools and matching leptonica bindings. Build instructions and more can be found in the Tesseract project wiki.
 
 Alternatively, you can build leptonica and tesseract the Tesseract projectand install it to a subdirectory ./usr in the repo:
 
-`  make leptonica tesseract`
+` make leptonica tesseract`
 
 Tesseract will be built from the git repository, which requires CMake, autotools (including autotools-archive) and some additional libraries for the training tools. See the installation notes in the tesseract repository.
 
